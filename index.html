@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f9fc">
+    <meta name="description" content="Wozzan is a demo-only rewards and games experience. Play credits have no cash value.">
+    <title>Wozzan.app — Play, complete tasks, earn demo credits</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Wozzan home">
+          <span class="brand-mark" aria-hidden="true">w</span>
+          <span>wozzan<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="sidebar-label">MENU</div>
+        <nav class="side-nav">
+          <a class="nav-link active" href="#home" data-page="home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+            <span>Overview</span>
+          </a>
+          <a class="nav-link" href="#earn" data-page="earn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m5-14.5A4.5 4.5 0 0 0 12.5 3h-1a4 4 0 0 0 0 8h1a4 4 0 0 1 0 8h-1A4.5 4.5 0 0 1 7 14.5"/></svg>
+            <span>Earn credits</span>
+            <span class="nav-count">3</span>
+          </a>
+          <a class="nav-link" href="#play" data-page="play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12a3 3 0 0 1 2.8 4l-1.6 4a3 3 0 0 1-4.8 1l-1.1-.9a2 2 0 0 0-2.6 0l-1.1.9a3 3 0 0 1-4.8-1l-1.6-4A3 3 0 0 1 6 8Z"/><path d="M8 11v4m-2-2h4m6-1h.01M18 14h.01"/></svg>
+            <span>Play games</span>
+          </a>
+          <a class="nav-link" href="#wallet" data-page="wallet">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18m-5 5h2"/></svg>
+            <span>My wallet</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <div class="help-icon" aria-hidden="true">?</div>
+            <p>Just having a look?</p>
+            <span>Everything here is a demo. No payments or cash prizes.</span>
+            <a href="#wallet" data-page="wallet">How it works <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="profile">
+            <div class="avatar" aria-hidden="true">W</div>
+            <div class="profile-copy"><strong>Demo player</strong><span>Guest account</span></div>
+            <span class="profile-menu" aria-hidden="true">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand">
+            <span class="brand-mark" aria-hidden="true">w</span>
+            <span>wozzan<span class="brand-dot">.</span></span>
+          </div>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="page-breadcrumb">Overview</strong></div>
+          <div class="topbar-right">
+            <span class="demo-pill"><span class="status-dot"></span> DEMO MODE</span>
+            <span class="icon-button notification-button" role="img" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg>
+              <span class="notification-dot"></span>
+            </span>
+            <div class="top-avatar" aria-label="Demo player">W</div>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <div class="demo-notice" role="note">
+            <span class="notice-symbol" aria-hidden="true">i</span>
+            <p><strong>Demo only.</strong> Play credits are fictional, have no cash value, and cannot be withdrawn. No real-money payments or betting.</p>
+            <button class="notice-close" type="button" aria-label="Dismiss demo notice">×</button>
+          </div>
+
+          <section class="page-section active" id="page-home" data-section="home">
+            <div class="welcome-row">
+              <div>
+                <p class="eyebrow"><span class="sun-icon" aria-hidden="true">✦</span> <span id="welcome-date">YOUR WOZZAN DEMO</span></p>
+                <h1>Good afternoon, <span>player</span> <span class="wave" aria-hidden="true">✋</span></h1>
+                <p class="welcome-subtitle">A little progress goes a long way. What will you try today?</p>
+              </div>
+              <a href="#earn" data-page="earn" class="button button-primary"><span aria-hidden="true">＋</span> Explore tasks</a>
+            </div>
+
+            <div class="overview-grid">
+              <article class="balance-card">
+                <div class="balance-topline"><span>YOUR DEMO BALANCE</span><span class="balance-icon" aria-hidden="true">◈</span></div>
+                <div class="balance-amount"><strong id="balance-value">750</strong><span>credits</span></div>
+                <p class="balance-caption"><span class="trend-up" aria-hidden="true">↗</span> Just for fun — not real money</p>
+                <div class="balance-actions">
+                  <a class="button button-white" href="#earn" data-page="earn">Earn credits <span aria-hidden="true">→</span></a>
+                  <a class="button button-outline" href="#wallet" data-page="wallet">View wallet</a>
+                </div>
+                <div class="balance-watermark" aria-hidden="true">w</div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-heading"><span class="stat-icon task-icon" aria-hidden="true">✓</span><span>Tasks completed</span></div>
+                <div class="stat-value" id="tasks-completed">0</div>
+                <p class="stat-foot"><span>Keep going!</span> Tasks reset each visit</p>
+                <div class="stat-progress"><span id="task-progress"></span></div>
+              </article>
+              <article class="stat-card games-stat">
+                <div class="stat-heading"><span class="stat-icon game-icon" aria-hidden="true">♧</span><span>Games played</span></div>
+                <div class="stat-value" id="games-played">0</div>
+                <p class="stat-foot"><span>Demo games</span> No cash stakes</p>
+                <a class="stat-link" href="#play" data-page="play">Play a game <span aria-hidden="true">→</span></a>
+              </article>
+            </div>
+
+            <div class="section-heading">
+              <div><h2>Earn a few credits</h2><p>Quick demo tasks, just for fun.</p></div>
+              <a href="#earn" data-page="earn" class="text-link">See all tasks <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="task-preview-grid" id="home-task-list"></div>
+
+            <div class="section-heading games-heading">
+              <div><h2>Take a chance <span class="heading-sparkle" aria-hidden="true">✦</span></h2><p>Three games. Zero real-world stakes.</p></div>
+              <a href="#play" data-page="play" class="text-link">Explore games <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="game-preview-grid">
+              <article class="game-preview game-preview-purple">
+                <div class="game-art coin-art" aria-hidden="true"><span>W</span><i>✦</i></div>
+                <span class="game-category">QUICK PICK</span>
+                <h3>Heads or tails</h3>
+                <p>Trust your instincts. Call it right to win demo credits.</p>
+                <a href="#play" data-page="play" class="game-play-link">Play demo <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="game-preview game-preview-mint">
+                <div class="game-art lucky-art" aria-hidden="true"><span>7</span><i>✧</i></div>
+                <span class="game-category">LUCKY NUMBER</span>
+                <h3>Pick a number</h3>
+                <p>Choose your lucky number and see what the draw brings.</p>
+                <a href="#play" data-page="play" class="game-play-link">Play demo <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="game-preview game-preview-peach">
+                <div class="game-art spin-art" aria-hidden="true"><span>✦</span><i>↻</i></div>
+                <span class="game-category">SPIN &amp; SEE</span>
+                <h3>Lucky spin</h3>
+                <p>Give the wheel a spin. Every round is just for fun.</p>
+                <a href="#play" data-page="play" class="game-play-link">Play demo <span aria-hidden="true">→</span></a>
+              </article>
+            </div>
+          </section>
+
+          <section class="page-section" id="page-earn" data-section="earn">
+            <div class="page-intro">
+              <p class="eyebrow">YOUR NEXT LITTLE WIN</p>
+              <h1>Earn <span>demo credits</span></h1>
+              <p>Complete a task to add pretend credits to your session balance. Nothing here has cash value.</p>
+            </div>
+            <div class="earn-summary">
+              <div class="earn-summary-icon" aria-hidden="true">✧</div>
+              <div><span>AVAILABLE THIS VISIT</span><strong><span id="earn-available">3</span> tasks to try</strong></div>
+              <a class="button button-primary" href="#play" data-page="play">Or play a game <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="section-heading task-heading">
+              <div><h2>Today's tasks</h2><p>Simple activities with demo-only rewards.</p></div>
+              <span class="tasks-reset">Refresh resets progress</span>
+            </div>
+            <div class="all-tasks-list" id="all-task-list"></div>
+            <div class="fine-print"><span aria-hidden="true">ⓘ</span><span>Credits are fictional and session-only. They cannot be exchanged, transferred, or withdrawn.</span></div>
+          </section>
+
+          <section class="page-section" id="page-play" data-section="play">
+            <div class="page-intro">
+              <p class="eyebrow">PLAY FOR FUN</p>
+              <h1>Demo <span>games</span></h1>
+              <p>Try a few chance-based games with pretend credits. No real betting, payments, or prizes.</p>
+            </div>
+            <div class="play-disclaimer"><span class="disclaimer-icon" aria-hidden="true">!</span><p><strong>Play credits only.</strong> These games are simulations. Credits have no cash value and all outcomes are for entertainment only.</p></div>
+            <div class="game-list">
+              <article class="game-card" data-game="coin">
+                <div class="game-card-art game-card-purple" aria-hidden="true"><span class="large-coin">W</span><span class="tiny-star">✧</span></div>
+                <div class="game-card-content">
+                  <div class="game-card-overline">QUICK PICK <span>·</span> 1.9× DEMO PAYOUT</div>
+                  <h2>Heads or tails</h2>
+                  <p>Pick a side. If the coin lands your way, get 1.9× your demo stake back.</p>
+                  <div class="game-controls">
+                    <label class="stake-label">Demo stake <span>credits</span>
+                      <select class="stake-select" aria-label="Demo stake for heads or tails"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="100">100</option></select>
+                    </label>
+                    <div class="choice-buttons"><button type="button" class="choice-button selected" data-choice="heads">Heads</button><button type="button" class="choice-button" data-choice="tails">Tails</button></div>
+                    <button class="button button-primary game-action" type="button" data-play="coin">Flip coin <span aria-hidden="true">→</span></button>
+                  </div>
+                  <p class="game-result" aria-live="polite"></p>
+                </div>
+              </article>
+              <article class="game-card" data-game="number">
+                <div class="game-card-art game-card-mint" aria-hidden="true"><span class="large-number">7</span><span class="tiny-star">✧</span></div>
+                <div class="game-card-content">
+                  <div class="game-card-overline">LUCKY NUMBER <span>·</span> 2× DEMO PAYOUT</div>
+                  <h2>Pick a number</h2>
+                  <p>Choose 1, 2, or 3. Match the draw to double your demo stake.</p>
+                  <div class="game-controls">
+                    <label class="stake-label">Demo stake <span>credits</span>
+                      <select class="stake-select" aria-label="Demo stake for pick a number"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="100">100</option></select>
+                    </label>
+                    <div class="number-buttons" aria-label="Choose a number">
+                      <button type="button" class="number-button selected" data-choice="1" aria-label="Choose 1">1</button><button type="button" class="number-button" data-choice="2" aria-label="Choose 2">2</button><button type="button" class="number-button" data-choice="3" aria-label="Choose 3">3</button>
+                    </div>
+                    <button class="button button-primary game-action" type="button" data-play="number">Draw number <span aria-hidden="true">→</span></button>
+                  </div>
+                  <p class="game-result" aria-live="polite"></p>
+                </div>
+              </article>
+              <article class="game-card" data-game="spin">
+                <div class="game-card-art game-card-peach" aria-hidden="true"><span class="spin-wheel">✦</span><span class="tiny-star">↻</span></div>
+                <div class="game-card-content">
+                  <div class="game-card-overline">SPIN &amp; SEE <span>·</span> JUST FOR FUN</div>
+                  <h2>Lucky spin</h2>
+                  <p>Try your luck at the wheel. Land on a reward to collect demo credits.</p>
+                  <div class="game-controls">
+                    <label class="stake-label">Demo stake <span>credits</span>
+                      <select class="stake-select" aria-label="Demo stake for lucky spin"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="100">100</option></select>
+                    </label>
+                    <div class="spin-odds" aria-label="Possible demo rewards">10 · 20 · 50 · 0 credits</div>
+                    <button class="button button-primary game-action" type="button" data-play="spin">Spin wheel <span aria-hidden="true">→</span></button>
+                  </div>
+                  <p class="game-result" aria-live="polite"></p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="page-section" id="page-wallet" data-section="wallet">
+            <div class="page-intro">
+              <p class="eyebrow">YOUR SESSION ACTIVITY</p>
+              <h1>Demo <span>wallet</span></h1>
+              <p>Keep track of this visit's pretend credits and activity.</p>
+            </div>
+            <div class="wallet-grid">
+              <article class="wallet-balance-card">
+                <span class="wallet-label">DEMO CREDIT BALANCE</span>
+                <strong><span id="wallet-balance">750</span><small>credits</small></strong>
+                <span class="wallet-badge">● Fictional · no cash value</span>
+              </article>
+              <article class="wallet-threshold-card">
+                <div class="threshold-icon" aria-hidden="true">⌁</div>
+                <div><span class="wallet-label">PLANNED MINIMUM WITHDRAWAL THRESHOLD</span><strong>KES 3,000</strong><p>Reference only — withdrawals are disabled in this demo.</p></div>
+                <span class="locked-badge">🔒 Unavailable</span>
+              </article>
+            </div>
+            <article class="activation-card">
+              <div class="activation-symbol" aria-hidden="true">✳</div>
+              <div class="activation-copy"><span class="wallet-label">ACCOUNT ACTIVATION</span><h2>Activation is not available</h2><p>Planned activation amount: <strong>KES 159</strong>. Payment collection is disabled. Do not send money.</p></div>
+              <span class="inactive-badge">INACTIVE</span>
+            </article>
+            <article class="activity-card">
+              <div class="activity-header"><div><h2>Recent activity</h2><p>Your demo activity for this visit only.</p></div><span class="activity-session">THIS SESSION</span></div>
+              <div id="activity-list" class="activity-list"></div>
+            </article>
+            <div class="wallet-disclaimer"><span aria-hidden="true">ⓘ</span><p>This is a non-monetary demo. Credits are fictional, have no cash value, and cannot be transferred or withdrawn. The planned KES 3,000 minimum threshold is not a fee. Payments, activation, real-money betting, and cash-outs are not enabled.</p></div>
+          </section>
+
+          <footer class="footer"><span>© 2026 Wozzan.app</span><span>Demo experience · Play responsibly</span></footer>
+        </div>
+      </main>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a class="mobile-nav-link active" href="#home" data-page="home"><span aria-hidden="true">⌂</span><small>Home</small></a>
+        <a class="mobile-nav-link" href="#earn" data-page="earn"><span aria-hidden="true">✧</span><small>Earn</small></a>
+        <a class="mobile-nav-link" href="#play" data-page="play"><span aria-hidden="true">♧</span><small>Play</small></a>
+        <a class="mobile-nav-link" href="#wallet" data-page="wallet"><span aria-hidden="true">▱</span><small>Wallet</small></a>
+      </nav>
+    </div>
+  </body>
+</html>
